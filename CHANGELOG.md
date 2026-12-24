@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b658ee2] - 2026-12-24 09:02:00 IST
+
+- **Progression**: `cc906f7` --> `a10d4c7` --> `b658ee2`
+- **Old Commit Hash**: `cc906f7`
+- **New Commit Hash**: `b658ee2`
+- **Timestamp (IST)**: `2026-12-24 09:02:00 IST`
+- **Commit Message**: `chore(release): add SpeedRead Trainer v1.0.0 APK and update GitHub Pages README`
+
+### Progression Summary
+Updated root `README.md` from the default `Common-Template` placeholder to showcase SpeedRead Trainer with a direct Android APK download button for mobile users on GitHub Pages (`https://spadm63801.github.io/speedread-1/`).
+Added `apk/speedread_trainer-1.0.0.apk` (48.93 MB) so the raw GitHub download link works immediately on mobile devices.
+
+### Keylogger Report
+The newest log file `setup/keylogger/Windows/logs/2026-12-24__00-07-57.log` remains 0 bytes (empty).
+No keystroke text could be extracted for commit `b658ee2`.
+
+---
+
 ## [cc906f7] - 2026-12-24 00:31:00 IST
 
 - **Progression**: `0bc95d4` --> `cc906f7`
