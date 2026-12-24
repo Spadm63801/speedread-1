@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedRead Trainer — High-Speed Reading & Comprehension</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(16, 23, 39, 0.78);
+      --border: rgba(99, 102, 241, 0.28);
+      --primary: #6366f1;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(650px circle at 15% 20%, rgba(99,102,241,.28), transparent 60%),
+        radial-gradient(550px circle at 85% 15%, rgba(139,92,246,.24), transparent 55%),
+        radial-gradient(600px circle at 50% 85%, rgba(34,211,238,.14), transparent 60%);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.06) translateY(-18px); }
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(99,102,241,.55);
+      font-size: 1.1rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(99,102,241,.14);
+      color: #c7d2fe;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero {
+      text-align: center;
+      padding: 12px 0 42px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #a5b4fc, #c084fc, #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 26px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: .98rem;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--violet));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(99,102,241,.42);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: #fff;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 26px;
+      margin: 0 auto 48px;
+      max-width: 780px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 40px rgba(99,102,241,.16);
+      backdrop-filter: blur(16px);
+      text-align: left;
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99,102,241,.22);
+      color: #c7d2fe;
+    }
+    .focus-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .word {
+      padding: 2px 6px;
+      border-radius: 10px;
+      color: rgba(248,250,252,.32);
+      transition: all .18s ease;
+    }
+    .word.active {
+      background: linear-gradient(135deg, var(--primary), var(--violet));
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(99,102,241,.68);
+      transform: scale(1.05);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .card .ico {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .84rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+    }
+    footer a { color: #a5b4fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span>SpeedRead Trainer</span>
+      </div>
+      <a class="btn btn-secondary" style="padding:10px 16px;font-size:.86rem;" href="https://github.com/Spadm63801/speedread-1" target="_blank">GitHub Repo</a>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">✨ Flutter · Material 3 · Offline-First</div>
+      <h1>Read Faster Under a <span class="grad">Glowing Focus Window</span></h1>
+      <p>Train your reading speed from 100 to 1,000 WPM with animated focus tracking, RSVP focal-letter reading, timed scroll challenges, vocabulary highlights, and instant comprehension quizzes.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./app/">🚀 Launch Live Web App</a>
+        <a class="btn btn-secondary" href="https://github.com/Spadm63801/speedread-1/raw/main/apk/speedread_trainer-1.0.0.apk">📲 Download Android APK (48.9 MB)</a>
+      </div>
+
+      <div class="stage">
+        <div class="stage-head">
+          <span>LIVE MOVING FOCUS WINDOW PREVIEW</span>
+          <span class="pill" id="wpmLabel">360 WPM</span>
+        </div>
+        <div class="focus-text" id="demoText"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="ico">🎯</span>
+        <h3>3 Reading Modes</h3>
+        <p>Switch seamlessly between Moving Focus Window, RSVP ORP flash mode, and Timed Scroll mode (100–1,000 WPM).</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧠</span>
+        <h3>Comprehension Quizzes</h3>
+        <p>Every passage includes 3–4 MCQs and calculates your combined Reading Performance Score with answer reviews.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📚</span>
+        <h3>4 Difficulty Tiers</h3>
+        <p>12 curated passages across Beginner, Intermediate, Advanced, and Expert plus an AI Topic Passage Generator.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📊</span>
+        <h3>Analytics & Badges</h3>
+        <p>Track 7-day WPM growth, comprehension trends, reading streaks, 8 achievement badges, and competitive leaderboards.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built with Flutter &amp; Dart · <a href="https://github.com/Spadm63801/speedread-1">Spadm63801/speedread-1</a> · Package <code>com.example.speedread_trainer</code>
+    </footer>
+  </div>
+
+  <script>
+    const words = "Train your eyes to glide smoothly across clusters of words while keeping sharp comprehension at high speed with zero distraction.".split(" ");
+    const el = document.getElementById("demoText");
+    const spans = words.map(w => {
+      const s = document.createElement("span");
+      s.className = "word";
+      s.textContent = w;
+      el.appendChild(s);
+      return s;
+    });
+    let idx = 0;
+    function tick() {
+      spans.forEach((s, i) => s.classList.toggle("active", i === idx || i === idx + 1));
+      idx = (idx + 1) % words.length;
+    }
+    tick();
+    setInterval(tick, 320);
+  </script>
+</body>
+</html>

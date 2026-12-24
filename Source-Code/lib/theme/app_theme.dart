@@ -2,14 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   static const Map<String, Color> accentOptions = {
-    'indigo': Color(0xFF4F46E5),
-    'teal': Color(0xFF0D9488),
-    'amber': Color(0xFFD97706),
-    'rose': Color(0xFFE11D48),
-    'violet': Color(0xFF7C3AED),
+    'indigo': Color(0xFF6366F1),
+    'teal': Color(0xFF14B8A6),
+    'amber': Color(0xFFF59E0B),
+    'rose': Color(0xFFF43F5E),
+    'violet': Color(0xFF8B5CF6),
   };
 
-  static Color seedFor(String key) => accentOptions[key] ?? accentOptions['indigo']!;
+  static Color seedFor(String key) =>
+      accentOptions[key] ?? accentOptions['indigo']!;
 
   static ThemeData light(String accentKey) {
     final seed = seedFor(accentKey);
@@ -20,13 +21,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFFF6F7FB),
+      scaffoldBackgroundColor: const Color(0xFFF3F5FC),
       cardTheme: CardThemeData(
         elevation: 0,
         color: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: scheme.primary.withValues(alpha: 0.10)),
         ),
       ),
       appBarTheme: const AppBarTheme(
@@ -36,24 +37,33 @@ class AppTheme {
         centerTitle: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        height: 68,
+        height: 70,
         indicatorColor: scheme.primaryContainer,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.white.withValues(alpha: 0.96),
+        elevation: 4,
+        shadowColor: seed.withValues(alpha: 0.18),
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
     );
@@ -68,13 +78,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: const Color(0xFF0E1117),
+      scaffoldBackgroundColor: const Color(0xFF070B14),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: const Color(0xFF161B26),
+        color: const Color(0xFF101727),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: seed.withValues(alpha: 0.18)),
         ),
       ),
       appBarTheme: const AppBarTheme(
@@ -84,24 +94,32 @@ class AppTheme {
         centerTitle: false,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        height: 68,
-        indicatorColor: scheme.primaryContainer,
+        height: 70,
+        indicatorColor: seed.withValues(alpha: 0.28),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        backgroundColor: const Color(0xFF131823),
+        backgroundColor: const Color(0xFF0C1220),
+        elevation: 6,
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFF161B26),
+        fillColor: const Color(0xFF101727),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
     );
