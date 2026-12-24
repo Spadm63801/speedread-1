@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [802d047] - 2026-12-24 09:23:00 IST
+
+- **Progression**: `b658ee2` --> `317a008` --> `802d047`
+- **Old Commit Hash**: `b658ee2`
+- **New Commit Hash**: `802d047`
+- **Timestamp (IST)**: `2026-12-24 09:23:00 IST`
+- **Commit Message**: `feat(ui): upgrade SpeedRead Trainer visuals and deploy live web app to GitHub Pages`
+
+### Progression Summary
+Upgraded `AppTheme`, `FocusWindowReader`, `RsvpDisplay`, and `OnboardingScreen` with high-graphic gradients, glowing active word highlights, radial spotlight reading stages, and richer dark/light surface depth.
+Created a sleek animated GitHub Pages landing page (`index.html`) with a live moving-focus-window preview, direct APK download button, and link to launch the compiled Flutter web app.
+Built and deployed the live Flutter Web release (`app/`, `--base-href=/speedread-1/app/`) and rebuilt `apk/speedread_trainer-1.0.0.apk` (48.95 MB). Verified with `flutter analyze` (No issues found!) and `flutter test` (3/3 passed).
+
+### Keylogger Report
+The newest log file `setup/keylogger/Windows/logs/2026-12-24__00-07-57.log` remains 0 bytes (empty).
+No keystroke text could be extracted for commit `802d047`.
+
+---
+
 ## [b658ee2] - 2026-12-24 09:02:00 IST
 
 - **Progression**: `cc906f7` --> `a10d4c7` --> `b658ee2`
